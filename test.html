@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="registration-form.css">
+    <title>My Account - Shopping Site</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-image: url('r1.jpg');
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+        }
+
+        body {
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #222;
+            padding: 10px;
+            text-align: center;
+            color: #fdfdfd;
+            position: fixed;
+            top: 0;
+            border-bottom: 1px solid #dce1e4;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        header ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: flex;
+            justify-content: end;
+            align-items: center;
+        }
+
+        header ul li {
+            padding: 0 30px;
+        }
+
+        .nav-link1 {
+            text-decoration: none;
+            color: #f1efef;
+            font-weight: 600;
+        }
+
+        .nav-link1:hover {
+            color: #007BFF;
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 800px;
+            margin: 70px auto 20px;
+            flex-grow: 1;
+        }
+
+        .info {
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            display: none; /* Initially hidden */
+        }
+
+        input:focus {
+            border-color: #007BFF;
+            outline: none;
+        }
+
+        button {
+            background-color: black;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px 0;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #333;
+        }
+
+        .footer {
+            background-color: #222;
+            padding: 10px;
+            text-align: center;
+            color: #aaa;
+            border-top: 1px solid #dce1e4;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <ul class="nav">
+            <li><a href="index.html" class="nav-link1">Home</a></li>
+            <li><a href="About.html" class="nav-link1">About</a></li>
+            <li><a href="translate.html" class="nav-link1">Translate</a></li>
+            <li><a href="sigup.html" class="nav-link1">Sign up</a></li>
+            <li><a href="contact.html" class="nav-link1">Contact</a></li>
+            <li><a href="registration form.html" class="nav-link1">Cart</a></li>
+        </ul>
+    </header>
+    
+    <div class="container">
+        <h1>My Account</h1>
+        <div class="info">
+            <h2>Account Information</h2>
+            <p><strong>Username:</strong> John Doe</p>
+            <input type="text" id="newUsername" placeholder="Enter new username">
+            
+            <p><strong>Email:</strong> john@example.com</p>
+            <input type="email" id="newEmail" placeholder="Enter new email">
+            
+            <p><strong>Phone Number:</strong> 0123456789</p>
+            <input type="tel" id="newPhone" placeholder="Enter new phone number">
+            
+            <p><strong>Address:</strong> 123 Shopping St, Cairo</p>
+            <input type="text" id="newAddress" placeholder="Enter new address">
+        </div>
+
+        <button id="updateButton" onclick="toggleUpdateFields()">Update Information</button>
+    </div>
+
+    <script>
+        function toggleUpdateFields() {
+            const inputs = document.querySelectorAll('.info input');
+            inputs.forEach(input => {
+                input.style.display = input.style.display === 'none' ? 'block' : 'none';
+            });
+
+            if (inputs[0].style.display === 'block') {
+                inputs[0].focus(); // Focus on the first input when shown
+            } else {
+                updateAccount(); // Call the update function when hiding inputs
+            }
+        }
+
+        function updateAccount() {
+            const newUsername = document.getElementById('newUsername').value;
+            const newEmail = document.getElementById('newEmail').value;
+            const newPhone = document.getElementById('newPhone').value;
+            const newAddress = document.getElementById('newAddress').value;
+
+            // Log the updated values for demonstration
+            console.log('Updated Information:');
+            console.log(`Username: ${newUsername}`);
+            console.log(`Email: ${newEmail}`);
+            console.log(`Phone: ${newPhone}`);
+            console.log(`Address: ${newAddress}`);
+
+            // Optionally, you can display a success message
+            alert('Account information updated successfully!');
+        }
+
+        // Initialize input fields to be hidden
+        document.querySelectorAll('.info input').forEach(input => {
+            input.style.display = 'none';
+        });
+    </script>
+
+    <div class="footer">
+        <p>ترجمة لغات | HSNR © 2024 | جميع الحقوق محفوظة</p>
+    </div>
+</body>
+</html>

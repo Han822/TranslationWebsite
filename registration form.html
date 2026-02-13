@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purchase Form - Language Translation Site</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="registration form.css">
+    <script src="script.js" defer></script>
+    <style>
+        /* Add some basic styling for the confirmation message */
+        #confirmationMessage {
+            display: none; /* Initially hidden */
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    
+    <header>
+        <div class="navDiv">
+            <label for="menu">
+                <i class="fa-solid fa-bars"></i>
+            </label>
+        </div>
+        
+        <ul class="nav">
+            <label for="menu">
+                <i class="fa-solid fa-xmark"></i>
+            </label>
+            <li><a href="index.html" class="nav-link1">Home</a></li>
+            <li><a href="About.html" class="nav-link1">About</a></li>
+            <li><a href="translate.html" class="nav-link1">Translate</a></li>
+            <li><a href="sigup.html" class="nav-link1">Sign Up</a></li>
+            <li><a href="contact.html" class="nav-link1">Contact</a></li>
+            <li><a href="registration form.html" class="nav-link1">Cart</a></li>
+        </ul>
+    </header>
+    <br><br>
+    <h1>Purchase order</h1>
+
+    <div class="container">
+        <form id="requestForm" action="#" method="post">
+            <!-- Personal Information -->
+            <div class="section">
+                <h3>Personal Information</h3>
+                <div class="form-group">
+                    <label for="first_name">First Name:</label>
+                    <input type="text" id="first_name" name="first_name" placeholder="Enter your first name" required>
+                </div>
+                <div class="form-group">
+                    <label for="last_name">Last Name:</label>
+                    <input type="text" id="last_name" name="last_name" placeholder="Enter your last name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number:</label>
+                    <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+                </div>
+            </div>
+    
+            <!-- Address -->
+            <div class="section">
+                <h3>Address</h3>
+                <div class="form-group">
+                    <label for="city">City:</label>
+                    <input type="text" id="city" name="city" placeholder="Enter your city" required>
+                </div>
+                <div class="form-group">
+                    <label for="neighborhood">Neighborhood:</label>
+                    <input type="text" id="neighborhood" name="neighborhood" placeholder="Enter your neighborhood" required>
+                </div>
+                <div class="form-group">
+                    <label for="number">Postal Code:</label>
+                    <input type="tel" id="number" name="number" placeholder="Enter your postal code" required>
+                </div>
+                <div class="form-group">
+                    <label for="address">Address Details:</label>
+                    <input type="text" id="address" name="address" placeholder="Enter your address details" required>
+                </div>
+            </div>
+    
+            <!-- Service -->
+            <div class="section">
+                <h3>Select Translation Service or Books</h3>
+                <div class="form-group">
+                    <label for="service">Select Services:</label>
+                    <select id="service" name="service" required onchange="updatePrice()">
+                        <option value="" disabled selected>Select a service</option>
+                        <option value="document_translation" data-price="20">Document Translation - $20</option>
+                        <option value="website_translation" data-price="60">Website Translation - $60</option>
+                        <option value="certified_translation" data-price="99">Certified Translation - $99</option>
+                        <option value="audio_translation" data-price="30">Audio Translation - $30</option>
+                        <option value="Book_translation_for_beginners" data-price="15">Book Translation for Beginners - $15</option>
+                        <option value="Series_Books_for_level_B2" data-price="277">Series Books for Level B2 - $277</option>
+                        <option value="Universal_Dictionary" data-price="27">Universal Dictionary - $27</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="quantity">Select Quantity:</label>
+                    <input type="number" id="quantity" name="quantity" min="1" value="1" onchange="updatePrice()">
+                </div>
+            </div>
+
+            <!-- Delivery Method -->
+            <div class="section">
+                <h3>Delivery Method</h3>
+                <div class="form-group">
+                    <label for="delivery">Delivery Method:</label>
+                    <select id="delivery" name="delivery" required>
+                        <option value="" disabled selected>Select a delivery method</option>
+                        <option value="standard">Standard Delivery (3-5 days)</option>
+                        <option value="express">Express Delivery (1-2 days)</option>
+                        <option value="same_day">Same Day Delivery (if you are in Najran)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="price">
+                <strong>Total Price: $<span id="total-price">0</span></strong>
+            </div>
+
+            <!-- Payment Method -->
+            <div class="section">
+                <h3>Payment</h3>
+                <div class="form-group">
+                    <label for="payment">Payment Method:</label>
+                    <select id="payment" name="payment" required>
+                        <option value="" disabled selected>Select a payment method</option>
+                        <option value="credit_card">Credit Card</option>
+                        <option value="paypal">PayPal</option>
+                        <option value="bank_transfer">Bank Transfer</option>
+                    </select>
+                </div>
+                <div class="form-group" id="creditCardDetails" style="display:none;">
+                    <h4>Credit Card Information</h4>
+                    <label for="card_number">Card Number:</label>
+                    <input type="text" id="card_number" name="card_number" placeholder="Enter your card number" required>
+                </div>
+                <div class="form-group" id="ccExpiry">
+                    <label for="expiry_date">Expiration Date (MM/YY):</label>
+                    <input type="text" id="expiry_date" name="expiry_date" placeholder="MM/YY" required>
+                </div>
+                <div class="form-group" id="ccCVC">
+                    <label for="cvc">CVC:</label>
+                    <input type="text" id="cvc" name="cvc" placeholder="Enter CVC" required>
+                </div>
+                <div class="form-group">
+                    <label for="billing_address">Billing Address:</label>
+                    <input type="text" id="billing_address" name="billing_address" placeholder="Enter billing address" required>
+                </div>
+            </div>
+    
+            <!-- Submit Button -->
+            <button type="submit">Confirm Request</button>
+        </form>
+        
+        <!-- Confirmation Message -->
+        <div id="confirmationMessage">
+            Your request has been submitted successfully. Thank you!
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const requestForm = document.getElementById('requestForm');
+            const confirmationMessage = document.getElementById('confirmationMessage');
+            const paymentSelect = document.getElementById('payment');
+            const creditCardDetails = document.getElementById('creditCardDetails');
+
+            // Show/hide payment details based on selected payment method
+            paymentSelect.addEventListener('change', function() {
+                if (paymentSelect.value === 'credit_card') {
+                    creditCardDetails.style.display = 'block';
+                } else {
+                    creditCardDetails.style.display = 'none';
+                }
+            });
+
+            // Handle form submission
+            requestForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+                
+                // Display the confirmation message after confirming the request
+                confirmationMessage.style.display = 'block';
+                requestForm.reset(); // Reset the form after submission
+            });
+        });
+
+        function updatePrice() {
+            const serviceSelect = document.getElementById('service');
+            const quantityInput = document.getElementById('quantity');
+            const totalPriceElement = document.getElementById('total-price');
+
+            const selectedOption = serviceSelect.options[serviceSelect.selectedIndex];
+            const price = selectedOption ? parseFloat(selectedOption.dataset.price) : 0;
+            const quantity = parseInt(quantityInput.value) || 1;
+
+            const totalPrice = price * quantity;
+            totalPriceElement.textContent = totalPrice.toFixed(2);
+        }
+    </script>
+
+    <div class="footer">
+        <p>ترجمة اللغات | HSNR © 2024 | جميع الحقوق محفوظة</p>
+    </div>
+
+</body>
+</html>
+        
+   
